@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Finder</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+}
+
+header {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    color: #ffc107;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.search {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input, select, button {
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+input {
+    flex: 1;
+}
+
+button {
+    background: #ffc107;
+    cursor: pointer;
+}
+
+#message {
+    text-align: center;
+    color: #333;
+}
+
+.mobile-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.mobile-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 10px #ccc;
+}
+
+.mobile-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+}
+
+.mobile-card h3 {
+    color: #222;
+}
+
+.price {
+    color: #008000;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+@media(max-width: 500px) {
+    .search {
+        flex-wrap: wrap;
+    }
+
+    .search input, .search select {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📱 Mobile Finder</h1>
+    <p>Find Your Favourite Smartphones</p>
+</header>
+
+<div class="container">
+
+    <div class="search">
+        <input type="text" id="searchInput"
+        placeholder="Search mobiles...">
+
+        <select id="brandFilter">
+            <option value="All">All Brands</option>
+            <option value="Apple">Apple</option>
+            <option value="Samsung">Samsung</option>
+            <option value="OnePlus">OnePlus</option>
+            <option value="Google">Google</option>
+        </select>
+
+        <button id="searchBtn">Search</button>
+    </div>
+
+    <p id="message"></p>
+
+    <div class="mobile-container" id="mobileContainer"></div>
+
+</div>
+
+<script>
+
+const mobiles = [
+    {
+        name: "iPhone 16 Pro Max",
+        brand: "Apple",
+        price: 144900,
+        ram: "8GB RAM",
+        storage: "256GB",
+        image: "https://images.unsplash.com/photo-1696446702183-cbd13d4f2b26?w=400"
+    },
+    {
+        name: "Samsung Galaxy S25 Ultra",
+        brand: "Samsung",
+        price: 129999,
+        ram: "12GB RAM",
+        storage: "256GB",
+        image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400"
+    },
+    {
+        name: "OnePlus 13",
+        brand: "OnePlus",
+        price: 69999,
+        ram: "12GB RAM",
+        storage: "256GB",
+        image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400"
+    },
+    {
+        name: "Google Pixel 9 Pro",
+        brand: "Google",
+        price: 109999,
+        ram: "16GB RAM",
+        storage: "256GB",
+        image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400"
+    }
+];
+
+const container =
+document.getElementById("mobileContainer");
+
+const message =
+document.getElementById("message");
+
+const searchInput =
+document.getElementById("searchInput");
+
+const brandFilter =
+document.getElementById("brandFilter");
+
+function displayMobiles(list) {
+
+    container.innerHTML = "";
+
+    if (list.length === 0) {
+        message.innerText = "No mobiles found!";
+        return;
+    }
+
+    message.innerText = list.length + " mobiles found";
+
+    list.forEach(mobile => {
+
+        const card = document.createElement("div");
+
+        card.className = "mobile-card";
+
+        card.innerHTML = `
+            <img src="${mobile.image}" alt="${mobile.name}">
+            <h3>${mobile.name}</h3>
+            <p>Brand: ${mobile.brand}</p>
+            <p>${mobile.ram}</p>
+            <p>${mobile.storage}</p>
+            <p class="price">₹${mobile.price.toLocaleString("en-IN")}</p>
+        `;
+
+        container.appendChild(card);
+
+    });
+}
+
+function searchMobiles() {
+
+    const value = searchInput.value.toLowerCase().trim();
+
+    const brand = brandFilter.value;
+
+    const filtered = mobiles.filter(mobile => {
+
+        const matchName =
+            mobile.name.toLowerCase().includes(value);
+
+        const matchBrand =
+            brand === "All" || mobile.brand === brand;
+
+        return matchName && matchBrand;
+
+    });
+
+    displayMobiles(filtered);
+}
+
+document.getElementById("searchBtn")
+.addEventListener("click", searchMobiles);
+
+searchInput.addEventListener("keyup", searchMobiles);
+
+brandFilter.addEventListener("change", searchMobiles);
+
+displayMobiles(mobiles);
+
+</script>
+
+</body>
+</html>
